@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Трикутники + Шахівниця</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+        .block {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="block">
+    <h2>Завдання 1: Випадкові трикутники</h2>
+    <canvas id="triangles" width="800" height="400" style="border:1px solid black;"></canvas>
+</div>
+
+<div class="block">
+    <h2>Завдання 2: Шахівниця</h2>
+    <canvas id="chess" width="400" height="400" style="border:1px solid black;"></canvas>
+</div>
+
+<script>
+    //////////////////////////////////////////////////////////////////////
+
+    function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function randomColor() {
+        return `rgb(${randInt(0,255)}, ${randInt(0,255)}, ${randInt(0,255)})`;
+    }
+
+    const tCanvas = document.getElementById("triangles");
+    const tCtx = tCanvas.getContext("2d");
+
+    let count = +prompt("Скільки трикутників намалювати?", "10");
+    if (!Number.isInteger(count) || count <= 0) count = 10;
+
+    for (let i = 0; i < count; i++) {
+        let x1 = randInt(0, tCanvas.width),  y1 = randInt(0, tCanvas.height);
+        let x2 = randInt(0, tCanvas.width),  y2 = randInt(0, tCanvas.height);
+        let x3 = randInt(0, tCanvas.width),  y3 = randInt(0, tCanvas.height);
+
+        tCtx.beginPath();
+        tCtx.moveTo(x1, y1);
+        tCtx.lineTo(x2, y2);
+        tCtx.lineTo(x3, y3);
+        tCtx.closePath();
+
+        tCtx.fillStyle = randomColor();
+        tCtx.fill();
+
+        tCtx.strokeStyle = "black";
+        tCtx.stroke();
+    }
+
+    ////////////////////////////////////////////////////////////
+
+    const chess = document.getElementById("chess");
+    const ctx = chess.getContext("2d");
+
+    const boardSize = 8;
+    const cellSize = 50;
+
+    ctx.clearRect(0, 0, chess.width, chess.height);
+
+    for (let row = 0; row < boardSize; row++) {
+        for (let col = 0; col < boardSize; col++) {
+            
+            const x = col * cellSize;
+            const y = row * cellSize;
+
+            if ((row + col) % 2 === 0) {
+                ctx.fillStyle = "black";
+                ctx.fillRect(x, y, cellSize, cellSize);
+            } else {
+                ctx.fillStyle = "white";
+                ctx.fillRect(x, y, cellSize, cellSize);
+            }
+
+            ctx.strokeStyle = "gray";
+            ctx.strokeRect(x, y, cellSize, cellSize);
+        }
+    }
+
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "black";
+    ctx.strokeRect(0, 0, boardSize * cellSize, boardSize * cellSize);
+
+</script>
+
+</body>
+</html>
